@@ -16,7 +16,7 @@ Do not include GitHub tokens or credentials in manifests, URLs, scripts or issue
 
 Upload the project's internal contents at the repository root, not the outer source-archive directory. Preserve all **dotfiles**: `.claude-plugin/`, `.claude/skills/`, `.cursor/`, `.github/`, `.mcp.json`, `.vscode/`, and `.gitignore`. The controlled publication list is `scripts/release-files.json`; local archives, dependencies, personal configuration, browser profiles and logs are excluded.
 
-The default `README.md` is English. `README.zh-CN.md` preserves the Chinese guide, and `README.en.md` is an explicit English copy. Core skill content remains portable and can be used by multilingual agents.
+The default `README.md` is English. The owner removed the duplicate English and Chinese README files, so they are not part of the current publication layout and are not required by validation. Core skill content remains portable and can be used by multilingual agents.
 
 ## Local validation and updates
 
@@ -53,7 +53,7 @@ A future `v1.0.0` Release or marketplace listing should be created only after re
 ## Verify a source publication
 
 - Repository visibility is private and the description is English.
-- The default README is English, the Chinese guide is retained, and the license is MIT.
+- The default README is English, the owner's README cleanup is preserved, and the license is MIT.
 - Native `mcp.json` uses Agent Plugins 1.0.0 schema and `streamable-http`; `.mcp.json` remains the distinct Claude-style `http` configuration.
 - The three public endpoints match `config/servers.json`, without credentials or tracking query parameters.
 - All skill references, native skill copies, optional DSH adapter files, tests and dotfiles are present.

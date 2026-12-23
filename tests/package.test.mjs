@@ -18,6 +18,7 @@ const tools = { flight_trip: 'search_flights', flight_lastminute: 'search_flight
 function files(directory = root) {
   return readdirSync(directory).sort().flatMap(name => {
     if (['.git', 'node_modules', 'dist', 'coverage', '.DS_Store'].includes(name)) return []
+    if (directory === root && ['README.en.md', 'README.zh-CN.md'].includes(name)) return []
     const path = join(directory, name)
     const stat = lstatSync(path)
     assert.equal(stat.isSymbolicLink(), false, `Symlink outside publication contract: ${relative(root, path)}`)
@@ -132,12 +133,12 @@ test('DSH is an optional adapter with its own MIT license and complete skill res
 })
 
 test('documentation states client, permission, Google, and verification limits', () => {
-  const guide = text('README.md') + text('README.zh-CN.md') + text('docs/installation.md') + text('docs/compatibility.md')
-  for (const term of ['不是新的聚合 MCP', '端到端', 'legacy', 'Google Flights', 'untrusted', '不保证', 'nicolezy723-d', 'consent-required', 'Free']) assert.ok(guide.includes(term), term)
+  const guide = text('README.md') + text('docs/installation.md') + text('docs/compatibility.md')
+  for (const term of ['aggregator server', '端到端', 'legacy', 'Google Flights', 'untrusted', '不保证', 'nicolezy723-d', 'consent-required', 'Free']) assert.ok(guide.includes(term), term)
   assert.ok(text('docs/github.md').includes('private'))
   assert.ok(text('docs/github.md').includes('dotfiles'))
   assert.ok(text('README.md').includes('Repository and access'))
-  assert.equal(text('README.md'), text('README.en.md'))
+  assert.ok(text('README.md').startsWith('# Flight compare kit\n'))
 })
 
 test('relative Markdown links resolve within the publication tree', () => {
