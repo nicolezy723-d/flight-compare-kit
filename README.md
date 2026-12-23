@@ -1,6 +1,6 @@
 # Flight compare kit
 
-[中文](README.zh-CN.md) · [Installation](docs/installation.md) · [Compatibility](docs/compatibility.md) · [MIT license](LICENSE)
+ [Installation](docs/installation.md) · [Compatibility](docs/compatibility.md) · [MIT license](LICENSE)
 
 A portable flight-comparison skill with configuration adapters for the official Trip.com, lastminute.com and Kiwi.com remote MCP services. **No DSH or DS Bot dependency, aggregator server, local travel CLI, credentials, or standalone `compare_flights` tool.** The agent performs comparisons by following the skill and calling connected providers.
 
