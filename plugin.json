@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flight-compare-kit",
+  "version": "1.0.0",
+  "description": "Compare flights through the official Trip.com, lastminute.com and Kiwi.com remote MCP servers with a portable skill. Search-only workflow: no booking or payment is authorized; providers may expose additional tools.",
+  "author": { "name": "Flight compare kit contributors" },
+  "license": "MIT",
+  "repository": "https://github.com/nicolezy723-d/flight-compare-kit",
+  "keywords": ["flights", "travel", "comparison", "mcp", "skills", "agent-plugins"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "flight_trip": { "trust": "untrusted" },
+        "flight_lastminute": { "trust": "untrusted" },
+        "flight_kiwi": { "trust": "untrusted" }
+      }
+    }
+  }
+}

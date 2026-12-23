@@ -1,0 +1,18 @@
+{
+  "name": "flight-compare-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Portable flight-comparison skill and official remote MCP configuration adapters. No aggregator server, local travel CLI, or credentials.",
+  "repository": { "type": "git", "url": "https://github.com/nicolezy723-d/flight-compare-kit.git" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/package.test.mjs tests/mcp-probe.test.mjs tests/dsh-adapter.test.mjs tests/zip.test.mjs",
+    "validate": "node scripts/generate-configs.mjs --check && node --test tests/package.test.mjs tests/mcp-probe.test.mjs tests/dsh-adapter.test.mjs tests/zip.test.mjs",
+    "configs:check": "node scripts/generate-configs.mjs --check",
+    "configs:write": "node scripts/generate-configs.mjs --write",
+    "mcp:check": "node scripts/check-mcp.mjs",
+    "build": "node scripts/generate-configs.mjs --check && node --test tests/package.test.mjs tests/mcp-probe.test.mjs tests/dsh-adapter.test.mjs tests/zip.test.mjs && node scripts/build-release.mjs"
+  }
+}

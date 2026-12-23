@@ -1,0 +1,26 @@
+{
+  "name": "flight-compare-kit",
+  "version": "1.0.0",
+  "description": "Portable flight-comparison skill and official remote MCP configuration adapters. No aggregator server, local travel CLI, or credentials.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "flight_trip": {
+      "httpUrl": "https://ext-agent-api.trip.com/mcp",
+      "includeTools": [
+        "search_flights"
+      ]
+    },
+    "flight_lastminute": {
+      "httpUrl": "https://mcp.lastminute.com/mcp",
+      "includeTools": [
+        "search_flights"
+      ]
+    },
+    "flight_kiwi": {
+      "httpUrl": "https://mcp.kiwi.com",
+      "includeTools": [
+        "search-flight"
+      ]
+    }
+  }
+}

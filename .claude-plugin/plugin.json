@@ -1,0 +1,8 @@
+{
+  "name": "flight-compare-kit",
+  "version": "1.0.0",
+  "description": "Portable flight comparison skill and official Trip.com, lastminute.com and Kiwi.com MCP connections. Search only by workflow policy; not a technical read-only allowlist.",
+  "author": { "name": "Flight compare kit contributors" },
+  "license": "MIT",
+  "keywords": ["flights", "travel", "mcp", "skills"]
+}

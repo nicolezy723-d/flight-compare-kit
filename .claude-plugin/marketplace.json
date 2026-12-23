@@ -1,0 +1,12 @@
+{
+  "name": "flight-compare-kit",
+  "owner": { "name": "Flight compare kit contributors" },
+  "plugins": [
+    {
+      "name": "flight-compare-kit",
+      "source": "./",
+      "description": "Portable flight comparison skill and official remote MCP connections.",
+      "version": "1.0.0"
+    }
+  ]
+}

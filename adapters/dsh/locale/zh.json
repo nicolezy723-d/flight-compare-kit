@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "机票比价工具包",
+    "description": "一次安装同时包含 flight-compare 技能和 Trip.com、lastminute.com、Kiwi.com 官方 MCP 连接；授权并激活后无需单独复制技能即可提出机票比价需求。仅搜索，不订座或付款，外部服务连通性不保证。Google Flights 仅在网页可读时补查，不包含其 MCP。禁用插件会撤销本包的技能提供器和连接，独立技能副本仍保留。影响当前配置下的会话。工作流限制不等于服务端强制只读。"
+  }
+}

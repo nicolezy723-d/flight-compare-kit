@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Flight comparison kit",
+    "description": "One installation includes the flight-compare skill and connections to the official Trip.com, lastminute.com and Kiwi.com MCP servers. After approval and activation, ask for flight comparisons without separately copying the skill. Use search tools only; booking or payment is not authorized. Provider connectivity is not guaranteed. Google Flights is optional readable web content, not an included MCP connection. Disabling the bundle removes its own skill provider and connections; independent skill copies remain. This affects sessions in the profile. Workflow policy only; not a technical read-only tool allowlist."
+  }
+}

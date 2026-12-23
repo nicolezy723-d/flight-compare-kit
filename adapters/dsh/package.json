@@ -1,0 +1,15 @@
+{
+  "name": "@local/flight-compare-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "description": "Flight comparison kit: bundled flight-compare skill and official Trip.com, lastminute.com and Kiwi.com MCP connections. Search only by workflow policy; no booking or payment is authorized.",
+  "exports": { ".": "./index.js", "./package.json": "./package.json", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg", "./skills/*": "./skills/*" },
+  "files": ["index.js", "cordis.patch.yml", "locale/*.json", "README.md", "LICENSE", "icon.svg", "skills"],
+  "engines": { "dsh": ">=0.2.2-rc.5" },
+  "peerDependencies": { "@deepseek-ai/dsh-skill": ">=0.2.2-rc.5", "@deepseek-ai/cordis": "*" },
+  "peerDependenciesMeta": { "@deepseek-ai/dsh-skill": { "optional": true }, "@deepseek-ai/cordis": { "optional": true } },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
