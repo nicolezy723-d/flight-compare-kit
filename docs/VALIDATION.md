@@ -1,33 +1,33 @@
-# 发布校验记录
+# Validation record
 
-项目：flight-compare-kit；版本：1.0.0；许可证：MIT。核对日期：2026-12-23。
+Project: **flight-compare-kit** · Version: **1.0.0** · License: **MIT** · Review date: **2026-12-23**
 
-## 本机离线结果
+## Local offline results
 
-- 使用 Node.js **24.21.0**（当前 DSH 安装附带的运行时，仅作为测试工具）在 macOS 上运行。核心项目没有 DSH 运行依赖。
-- 已执行与 `npm run validate` 等价的配置检查和 `node --test`：**28 项通过、0 失败、0 跳过**。
-- **9 份客户端配置**与唯一来源清单一致；**6 个原生技能资源副本**与核心技能逐字一致。
-- Agent Plugins 1.0.0／Claude／Gemini／Cursor／VS Code legacy 的字段区分、manifest 版本、Hermes untrusted 扩展、MIT 许可、相对文档链接通过固定格式检查。
-- **52 个发布文件白名单**（保留用户在 GitHub 上删除两个重复 README 的修改）通过；无软链接、私人主目录标记、token 形态内容或额外文件。没有历史报价、账号、聊天记录或真实行程 fixture。
-- DSH 可选适配器的固定资源、搬迁后路径以及真实 DSH 技能服务的隔离注册／卸载测试通过。此测试没有在当前应用中安装插件或改变设置。
-- 协议检查器全部用**合成传输**验证：JSON／SSE、持续打开的 SSE、读取时大小上限、认证失败、不跟随重定向及会话关闭；本次没有对真实服务发起查询或协议探测。
-- ZIP 构建器的标准 CRC32 测试向量、UTF-8 路径、中央目录、固定时间戳、路径穿越／大小写碰撞拒绝及两种归档布局测试通过。
-- 独立只读审查发现的 SSE 全正文等待和重定向风险已修复并加入回归测试。
+- Ran on macOS with Node.js **24.21.0**, using the runtime bundled with the current DSH installation only as a test tool. The core project has no DSH runtime dependency.
+- Ran configuration checks equivalent to `npm run validate` and `node --test`: **28 passed, 0 failed, 0 skipped**.
+- All **9 client configurations** match the single provider source list; all **6 native skill resource copies** match the core skill byte for byte.
+- Fixed-shape checks passed for Agent Plugins 1.0.0, Claude, Gemini, Cursor and the legacy VS Code adapter, including manifest versions, the Hermes `untrusted` extension, MIT licensing and relative documentation links.
+- The **52-file publication whitelist** passed, preserving the owner's removal of the two duplicate README files on GitHub. No symlinks, private home-directory markers, token-shaped content or extra files were found. No historical fares, accounts, chat records or real private itinerary fixtures are included.
+- Tests passed for the optional DSH adapter's fixed resources, relocated paths, and isolated registration and unload behavior through the real DSH skill service. These tests did not install the adapter in the current application or change its settings.
+- The protocol checker was verified entirely with **synthetic transports**: JSON, SSE, an SSE stream that remains open, response-size limits, authentication failure, redirect rejection and session closure. No real service query or protocol probe was performed for this record.
+- ZIP-builder tests passed for the standard CRC32 test vector, UTF-8 paths, the central directory, fixed timestamps, path traversal and case-collision rejection, and both archive layouts.
+- The independent read-only review found two protocol-checker issues: waiting for an entire SSE body and following redirects. Both were fixed and covered by regression tests.
 
-## 分发归档契约
+## Distribution archive contract
 
-- source ZIP 的源码位于 `flight-compare-kit/` 下，适合自行上传 GitHub；必须保留点文件。
-- plugin ZIP 的 manifest 位于 ZIP 根，供支持这种 ZIP 插件导入的客户端使用；不是所有平台都接受 ZIP。
-- 两份使用相同发布白名单，交付时检查清单、CRC 与解压后的源码一致性。
-- 固定 ZIP 时间戳，不包含用户 ID、文件系统时间、绝对主目录、依赖或本机状态。
+- The source ZIP places its source under `flight-compare-kit/` for GitHub source delivery. Dotfiles must be preserved.
+- The plugin ZIP places manifests at the archive root for clients that support this plugin-ZIP import format. Not every platform accepts ZIP.
+- Both archives use the same publication whitelist. Their file lists, CRCs and extracted contents must be checked before delivery.
+- ZIP timestamps are fixed. Archives contain no user IDs, filesystem timestamps, absolute home paths, dependencies or local machine state.
 
-## 没有完成／不应宣传的验证
+## Verification not performed and claims not to make
 
-- 没有逐一完成各 AI 客户端的真实安装、连接、权限及指定日期查价验收；不得将离线测试写成“全部客户端实测兼容”。
-- Cursor 官方页面正文读取不完整；该适配入口是配置模板，不是对所有版本的保证。
-- Claude 网页／桌面仍可能需要逐个 Add/connect，账户／组织有数量和权限限制。
-- Google Flights 不含 MCP，网页可读性和真实报价没有因打包而得到保证。
-- 此文件记录本地发布前校验，不是 GitHub 提交或 CI 状态报告。GitHub 仓库创建、源码提交和 Actions 的 Node 20／22、Linux／Windows／macOS 矩阵运行需在发布后另行核验；不能把本机通过写成 GitHub CI 已通过。
-- 没有创建或执行预订、购物车、支付、反馈提交、日历修改或监控操作。
+- Real installation, connection, permission and exact-date search tests have **not** been completed for every AI client. Do not describe offline checks as “all clients tested and compatible.”
+- The full official Cursor documentation was not available during review. Its adapter is a configuration template, not a guarantee for every version.
+- Claude web and desktop users may still need to add and connect each remote server manually. Account and organization connector limits apply.
+- Google Flights has no included MCP connection. Packaging does not guarantee readable web pages or verified live fares.
+- This file records local pre-publication validation, not a GitHub commit or CI status report. Repository creation, source commits and the Actions matrix across Node 20/22 and Linux/Windows/macOS require separate post-publication checks. Local passing tests must not be reported as passing GitHub CI.
+- No reservation, cart, payment, feedback submission, calendar modification or monitoring operation was created or performed.
 
-官方文档核对与具体来源见 [兼容性说明](compatibility.md)，用户安装验收见 [安装指南](installation.md)。
+See the [compatibility matrix](compatibility.md) for source-backed format checks and the [installation guide](installation.md) for user acceptance steps.

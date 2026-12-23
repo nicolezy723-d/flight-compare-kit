@@ -1,43 +1,43 @@
-# 兼容性与验证范围
+# Compatibility and verification scope
 
-文档／源码核对日期：**2026-12-23**。平台和服务可改变；此日期不是未来兼容保证。
+Documentation and source review date: **2026-12-23**. Platforms and services can change; this date is not a guarantee of future compatibility.
 
-## 四种验证不能混同
+## Four kinds of verification must not be confused
 
-1. **格式核对**：读取官方规范／客户端文档或 loader 源码。
-2. **离线检查**：JSON、版本、端点一致性、Skill 资源路径、归档及安全扫描通过。
-3. **服务协议检查**：可选 initialize + tools/list 成功，不等于客户端安装成功。
-4. **端到端客户端验收**：真实客户端安装、批准、发现 Skill／工具并完成指定条件的搜索。
+1. **Format review:** official specifications, client documentation or loader source code was read.
+2. **Offline checks:** JSON, versions, endpoint consistency, skill resource paths, archives and safety scans passed.
+3. **Service protocol checks:** an optional initialize + tools/list probe succeeded; this does not prove that a client installed successfully.
+4. **End-to-end client acceptance:** a real client was installed, approved, discovered the skill and tools, and completed a search for the requested conditions.
 
-本项目提供 1／2 的适配和检查，没有宣称所有客户端已完成 4。发布 GitHub 也不自动进入任何插件市场或官方 catalog。CI 的不同操作系统／Node 版本矩阵验证源码可运行，不是 AI 客户端兼容认证；上传后 CI 实际运行结果须另行查看。
+This project provides adapters and checks for levels 1 and 2. It does not claim that level 4 has been completed for every client. Publishing to GitHub does not automatically add the project to a plugin marketplace or official catalog. A CI matrix across operating systems and Node versions verifies that the source runs; it is not AI-client compatibility certification. Actual CI results must be checked separately after upload.
 
-## 矩阵
+## Matrix
 
-| 客户端 | 提供布局 | 核对证据 | 端到端状态／限制 |
+| Client | Provided layout | Review evidence | End-to-end status and limits |
 | --- | --- | --- | --- |
-| Claude Code | `.claude-plugin/plugin.json`、`.mcp.json`、`skills/` | 官方插件文档 | 未逐版本实测；连接受权限限制 |
-| Claude web／desktop | Claude 风格 ZIP、远程 URL、技能 | 官方 platform-support/build | 未账户实测；MCP 需 Add/connect，Free 连接数量有限 |
-| Gemini CLI | 扩展 manifest、`httpUrl`、`skills/` | 官方 extension reference | 未客户端实测；账户／版本可用性以官方为准 |
-| OpenClaw | Claude bundle 入口、`.mcp.json` | 官方 bundle-MCP loader 与 normalize 源码 | 未客户端实测；必须有 HTTP MCP runtime 支持 |
-| Hermes | Agent Plugins **1.0.0**、`mcp.json` | 官方 `agent_plugins.py` 与开发指南 | 未客户端实测；本包请求 untrusted，不保证权限已应用 |
-| Antigravity | Agent Plugins **1.0.0** 根布局 | 官方 build-plugins | 未客户端实测；不放 native marker，允许预期多工具警告 |
-| Cursor | `.cursor/mcp.json`、手动／原生 Skill | 官方路径已找到，但正文读取不完整 | 配置模板，不能宣称完成官网字段全量核对或安装验收 |
-| VS Code Copilot | 根 `.mcp.json` + legacy `.vscode/mcp.json` | 官方 MCP configuration（本次文档为 2026-12-15 版本） | 未客户端实测；legacy 为旧 editor-managed 入口 |
-| DSH／DS Bot | 独立 `adapters/dsh/` | 安装版本 0.2.2-rc.5 的技能接口与隔离测试 | 提供器隔离测试曾通过；整包运行仍须用户批准、实际连接验收 |
-| ChatGPT／其他 MCP 客户端 | 手动远程 URL／generic 模板 | 按平台自定义 MCP 入口条件使用 | 未计划、组织或客户端实测；不自动读取本项目 plugin/Skill |
+| Claude Code | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` | Official plugin documentation | Not tested in every version; connections remain subject to permissions |
+| Claude web/desktop | Claude-style ZIP, remote URLs, skill | Official platform-support and build documentation | Not tested with an account; MCP still requires Add/connect, and Free accounts have connector limits |
+| Gemini CLI | Extension manifest, `httpUrl`, `skills/` | Official extension reference | No client test; account and version availability depend on official support |
+| OpenClaw | Claude bundle entry, `.mcp.json` | Official bundle-MCP loader and normalization source | No client test; requires a client version with HTTP MCP runtime support |
+| Hermes | Agent Plugins **1.0.0**, `mcp.json` | Official `agent_plugins.py` and developer guide | No client test; the package requests `untrusted`, but actual permission application is not guaranteed |
+| Antigravity | Agent Plugins **1.0.0** root layout | Official build-plugins documentation | No client test; no native marker is installed, and expected multi-tool warnings are allowed |
+| Cursor | `.cursor/mcp.json`, manual/native skill | Official paths located, but full page content was not retrieved | Configuration template only; full official field review and installation acceptance are not claimed |
+| VS Code Copilot | Native root `.mcp.json` plus legacy `.vscode/mcp.json` | Official MCP configuration documentation, version dated 2026-12-15 | No client test; the legacy file is an older editor-managed entry point |
+| DSH / DS Bot | Standalone `adapters/dsh/` | Skill interfaces and isolated tests for installed version 0.2.2-rc.5 | Provider isolation tests passed; full installation still requires user approval and live connection acceptance |
+| ChatGPT / other MCP clients | Manual remote URLs / generic template | Conditional on the platform's custom MCP entry point | No plan, organization or client testing; does not automatically consume this project's plugin or skill layout |
 
-## 为什么选 Agent Plugins 1.0.0
+## Why Agent Plugins 1.0.0
 
-当前规范站已有 1.1.0，但本次核对的 Hermes／OpenClaw loader 对 portable 入口仍要求 canonical 1.0.0。Antigravity 的 1.0.0 支持范围也更广。追最新 schema 不等于覆盖更多客户端。
+The current specification site has 1.1.0, but the Hermes and OpenClaw loaders reviewed here still require canonical 1.0.0 for portable entries. Antigravity's documented 1.0.0 support is also broader. Targeting the newest schema does not necessarily cover more clients.
 
-- `plugin.json` 使用 `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`。
-- `mcp.json` 必須有 `$schema` 和 `mcpServers`，server `type` 为 `streamable-http`。
-- `.mcp.json` 不加该 schema，Claude 风格 `type` 为 `http`。
-- OpenClaw 在同时存在 `.claude-plugin/` 时优先按 Claude bundle 读取 `.mcp.json`。
-- Antigravity 不放 `.antigravity-plugin/`，让其读取根 portable manifest 和 `mcp.json`。
-- Gemini 和 Cursor 使用各自字段，不能共用一个完全相同的 JSON 文件。
+- `plugin.json` uses `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`.
+- `mcp.json` must contain `$schema` and `mcpServers`; each server uses `type: streamable-http`.
+- `.mcp.json` omits that schema and uses Claude-style `type: http`.
+- When `.claude-plugin/` is present, OpenClaw prioritizes the Claude bundle layout and reads `.mcp.json`.
+- Antigravity has no `.antigravity-plugin/` marker, allowing it to read the root portable manifest and `mcp.json`.
+- Gemini and Cursor use their own fields; one identical JSON file cannot serve every format.
 
-## 可追溯来源
+## Traceable sources
 
 - [Agent Plugins manifest schema 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)
 - [Agent Plugins MCP schema 1.0.0](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json)
@@ -53,4 +53,4 @@
 - [VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 - [Cursor MCP](https://cursor.com/docs/mcp)
 
-官方远程服务的说明链接在 `config/servers.json` 和技能参考文件中。服务器当前工具 schema 和真实调用结果高于包内静态参数提醒。安装配置正确也可能遇到限流、地区、网络、认证或客户端策略限制。
+Official remote-service documentation links are maintained in `config/servers.json` and the skill reference file. The server's current tool schema and real call results take precedence over static parameter notes in this package. Correct installation configuration can still encounter rate limits, regional restrictions, network failures, authentication requirements or client policies.

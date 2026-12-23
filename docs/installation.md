@@ -1,46 +1,55 @@
-# 安装指南 / Installation
+# Installation guide
 
-本仓库包含多个客户端的原生入口。**先选客户端，再选对应文件**；不是所有平台都读同一份 JSON。
+This repository provides native entry points for several clients. **Choose the client first, then use its corresponding files**; not every platform reads the same JSON format.
 
-仓库为私有的 [nicolezy723-d/flight-compare-kit](https://github.com/nicolezy723-d/flight-compare-kit)。Git 安装需要仓库访问权限；不支持私有 Git 仓库的客户端，应先下载源码并使用其本地安装入口。命令中的 `REF` 需要替换为已审查的 tag 或完整提交 SHA，未创建的 tag 不能直接使用。客户端版本、账号和组织权限也可能限制安装。
+The repository is private: [nicolezy723-d/flight-compare-kit](https://github.com/nicolezy723-d/flight-compare-kit). Git-based installation requires repository access. If a client cannot install from a private Git repository, download the source and use its supported local installation flow. Replace `REF` in commands with a reviewed tag or full commit SHA; an uncreated tag cannot be used. Client versions, account entitlements and organization policies may also restrict installation.
 
 ## Claude Code
 
-根目录已提供 `.claude-plugin/plugin.json`、`.mcp.json` 和 `skills/`。本地调试可从克隆目录启动：
+The root includes `.claude-plugin/plugin.json`, `.mcp.json` and `skills/`. For local testing, launch from the cloned directory:
 
 ```sh
 claude --plugin-dir ./flight-compare-kit
 ```
 
-已在仓库目录时使用 `--plugin-dir .`。该参数是客户端插件加载，不是本仓库执行安装脚本。按客户端提示批准连接，确认插件 Skill 及三个 MCP 工具已出现。本仓库还提供 `.claude-plugin/marketplace.json`。发布后可在 Claude Code 中执行 `/plugin marketplace add nicolezy723-d/flight-compare-kit`，再执行 `/plugin install flight-compare-kit@flight-compare-kit`。该兼容流程比只依赖最新版本的直接 GitHub plugin install 更稳妥；按[官方插件文档](https://code.claude.com/docs/en/plugins)核验当地版本。本仓库没有替你发布 Marketplace。
+Use `--plugin-dir .` when already inside the repository directory. This loads the client plugin; it does not run an installation script from this project. Approve the connections as prompted and verify that the plugin skill and all three MCP tools appear.
 
-直接打开仓库而不以插件加载时，项目级 `.claude/skills/flight-compare/` 也随源码分发；不要同时重复安装多套同名技能。
+The repository also provides `.claude-plugin/marketplace.json`. After publishing, Claude Code can use:
 
-只配置 MCP 时，可使用项目级 `.mcp.json`，或用官方 CLI `claude mcp add --transport http <name> <url>` 逐个添加三家地址；不要覆盖已有条目。Skill 应单独安装或读取。
+```text
+/plugin marketplace add nicolezy723-d/flight-compare-kit
+/plugin install flight-compare-kit@flight-compare-kit
+```
 
-## Claude 网页／桌面
+This compatible flow is more robust than relying only on the newest direct GitHub plugin-install feature. Check your installed version against the [official plugin documentation](https://code.claude.com/docs/en/plugins). This project does not publish a marketplace on your behalf.
 
-支持插件上传的版本可使用 Claude 风格插件 ZIP。**remote MCP 被列入插件并不代表已连接**，仍须在 Connectors 中逐个 Add/connect；也可直接在自定义连接器中逐项填入三家 URL。当前官方文档提到 Free 账号仅一个自定义连接器，不能承诺免费账号同时接入三家。以实际账号界面和组织策略为准。
+When opening the repository without loading it as a plugin, the project-level `.claude/skills/flight-compare/` directory is also available. Do not install multiple copies of the same skill at once.
 
-支持 Skills 的账户可添加完整技能目录；否则用技能内容作为自定义指令。这不是自动安装全部 MCP 的通用入口。
+For MCP configuration only, use the project-level `.mcp.json` or add each endpoint individually with the official CLI command `claude mcp add --transport http <name> <url>`. Do not overwrite existing entries. Install or load the skill separately.
 
-官方：[平台支持](https://claude.com/docs/plugins/platform-support.md) · [构建插件](https://claude.com/docs/plugins/build.md)。
+## Claude web and desktop
+
+Versions that support plugin uploads can use the Claude-style plugin ZIP. **Listing remote MCP servers in a plugin does not mean they are connected.** Add and connect each server in Connectors, or enter the three URLs individually in custom connectors. Current official documentation states that Free accounts have only one custom connector, so simultaneous access to all three cannot be promised on a free account. Follow the actual account interface and organization policy.
+
+Accounts with Skills support can add the complete skill directory. Otherwise, use the skill content as custom instructions. This is not a universal automatic MCP installation flow.
+
+Official documentation: [platform support](https://claude.com/docs/plugins/platform-support.md) · [building plugins](https://claude.com/docs/plugins/build.md).
 
 ## Gemini CLI
 
-根目录 `gemini-extension.json` 使用原生 `mcpServers.<name>.httpUrl` 和 `includeTools`，仅列出对应机票搜索工具；`skills/` 为扩展内技能，`GEMINI.md` 为简短上下文。不要用 `url` 代替 `httpUrl`，Gemini 的 `url` 指旧版 SSE。
+The root `gemini-extension.json` uses native `mcpServers.<name>.httpUrl` and `includeTools`, listing only the corresponding flight-search tools. The `skills/` directory contains extension skills, and `GEMINI.md` provides brief context. Do not replace `httpUrl` with `url`; in Gemini, `url` refers to legacy SSE.
 
-发布后：
+After publishing:
 
 ```sh
 gemini extensions install https://github.com/nicolezy723-d/flight-compare-kit
 ```
 
-批准并重开会话，检查扩展、Skill 和三个远程服务器。不能假设所有账户或旧版本都支持；以[扩展参考](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md)和当前客户端状态为准。手工合并用户配置时使用 `config/gemini.settings.json`，不是 Agent Plugins 的 `mcp.json`。
+Approve the extension and restart the session. Verify the extension, skill and three remote servers. Availability depends on the client and account; consult the [extension reference](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md) and current client status. To merge settings manually, use `config/gemini.settings.json`, not the Agent Plugins `mcp.json`.
 
 ## OpenClaw
 
-不提供 native-code `openclaw.plugin.json`，使用受支持的 Claude 风格 bundle；`.mcp.json` 中 `http` 应被新版客户端归一为 Streamable HTTP。须安装后启用：
+No native-code `openclaw.plugin.json` is provided. Instead, use the supported Claude-style bundle; compatible clients normalize `http` in `.mcp.json` to Streamable HTTP. Install and then enable it:
 
 ```sh
 openclaw plugins install git:github.com/nicolezy723-d/flight-compare-kit@REF
@@ -48,22 +57,22 @@ openclaw plugins enable flight-compare-kit
 openclaw plugins inspect flight-compare-kit --runtime --json
 ```
 
-按交互提示审查并批准能力；`--accept-capabilities` 只能在你已审查该版本后显式使用，不作为绕过权限的默认命令。旧版本可能没有 HTTP MCP 运行支持。官方：[安装](https://github.com/openclaw/openclaw/blob/main/docs/cli/plugins/install.md) · [管理](https://github.com/openclaw/openclaw/blob/main/docs/plugins/manage-plugins.md)。
+Review and approve capabilities through the interactive prompts. Use `--accept-capabilities` only after explicitly reviewing that version; it is not a default way to bypass permissions. Older versions may not support HTTP MCP at runtime. Official documentation: [installation](https://github.com/openclaw/openclaw/blob/main/docs/cli/plugins/install.md) · [management](https://github.com/openclaw/openclaw/blob/main/docs/plugins/manage-plugins.md).
 
 ## Hermes
 
-读取根 `plugin.json`、`mcp.json`、`skills/`。兼容当前 loader 的 Agent Plugins **1.0.0**；不要把 MCP 配置换成 Claude 的 `.mcp.json`。
+Hermes reads the root `plugin.json`, `mcp.json` and `skills/`. It uses Agent Plugins **1.0.0**; do not substitute the Claude `.mcp.json`.
 
 ```sh
 hermes plugins install nicolezy723-d/flight-compare-kit --no-enable
 hermes plugins enable flight-compare-kit
 ```
 
-支持时用 `--ref` 固定到审查过的完整 SHA。技能可能显示为 `flight-compare-kit:flight-compare`，以实际目录为准。本包通过 `extensions.com.nousresearch.hermes.servers` 请求三家 `trust: untrusted`；必须检查实际工具审批设置，不授予购物车、checkout、反馈等写工具。官方：[插件指南](https://github.com/NousResearch/hermes-agent/blob/main/docs/apps/docs/content/en/developer-guide/plugins/index.md)。
+Where supported, use `--ref` to pin a reviewed full SHA. The skill may appear as `flight-compare-kit:flight-compare`; follow the actual directory shown. Through `extensions.com.nousresearch.hermes.servers`, the package requests `trust: untrusted` for all three providers. Verify the effective per-tool approval settings and do not grant write tools such as carts, checkout or feedback submission. Official documentation: [plugin guide](https://github.com/NousResearch/hermes-agent/blob/main/docs/apps/docs/content/en/developer-guide/plugins/index.md).
 
 ## Antigravity
 
-使用根 Agent Plugins **1.0.0** 布局，不放 `.antigravity-plugin/` native marker，以免覆盖 portable manifest 并忽略 `mcp.json`。当前官方文档把 1.0.0 支持列为 App 2.29.0+／CLI 1.5.9+；这不是本项目对这些版本的端到端认证。
+Antigravity uses the root Agent Plugins **1.0.0** layout. There is no `.antigravity-plugin/` native marker, preventing it from overriding the portable manifest and ignoring `mcp.json`. Current official documentation lists Agent Plugins 1.0.0 support for App 2.29.0+ and CLI 1.5.9+; this is not end-to-end certification of those versions by this project.
 
 ```sh
 agy plugin install https://github.com/nicolezy723-d/flight-compare-kit
@@ -71,36 +80,36 @@ agy plugin validate ./flight-compare-kit
 agy plugin list --json
 ```
 
-需要时启用 `flight-compare-kit`。同目录有其他客户端的 manifest，validate 可能有预期的多工具文件提示，不要用 `--strict` 盲目判断不兼容。官方：[构建插件](https://antigravity.google/docs/build-plugins.md)。
+Enable `flight-compare-kit` if required. Because the directory contains manifests for several clients, validation may show expected multi-tool notices. Do not treat those notices alone as proof of incompatibility or bypass them blindly with `--strict`. Official documentation: [building plugins](https://antigravity.google/docs/build-plugins.md).
 
 ## Cursor
 
-项目级 `.cursor/mcp.json` 使用 `mcpServers` 和 `url`。也可合并 `config/cursor.mcp.json` 到客户端官方指定的用户级配置。**不要整份覆盖现有配置。**
+The project-level `.cursor/mcp.json` uses `mcpServers` and `url`. Alternatively, merge `config/cursor.mcp.json` into the user-level location specified by the client. **Do not overwrite the entire existing configuration.**
 
-按当前官方 Skills 功能安装完整 `skills/flight-compare/`；无原生技能入口时，让 Agent 读取仓库内 `SKILL.md`。本项目不宣称所有 Cursor 版本都能自动从通用 `skills/` 发现技能。官方页面正文在本次核对中未完整取得，因此此入口为配置模板，不是客户端安装实测：[MCP](https://cursor.com/docs/mcp) · [插件](https://cursor.com/docs/plugins)。
+Install the complete `skills/flight-compare/` directory through the current official Skills feature. If no native skill entry point is available, let the agent read `SKILL.md` from the repository. This project does not claim that every Cursor version automatically discovers skills from the generic `skills/` directory. The full official page content was not retrieved during review, so this entry point is a configuration template rather than a client installation test: [MCP](https://cursor.com/docs/mcp) · [plugins](https://cursor.com/docs/plugins).
 
 ## VS Code Copilot
 
-按本次读取的当前文档，原生工作区配置是根 `.mcp.json`，顶层 `mcpServers`、`type: http` 和 `url`。旧的 editor-managed `.vscode/mcp.json` 使用 `servers`；本仓库保留它及 `config/vscode-legacy.mcp.json` 以覆盖旧版本，**不要把旧适配当成最新原生格式**。
+According to the current documentation reviewed here, native workspace configuration uses the root `.mcp.json` with top-level `mcpServers`, `type: http` and `url`. The older editor-managed `.vscode/mcp.json` uses `servers`. This repository retains it, together with `config/vscode-legacy.mcp.json`, for older versions. **Do not treat the legacy adapter as the current native format.**
 
-打开工作区后按信任和工具审批提示设置，确认三个服务器。源码已提供项目级 `.github/skills/flight-compare/`；支持该 Skills 功能的 Copilot 可发现它，旧版本也可直接让 Agent 读取核心技能。以插件方式安装时，按插件规范读取根 `skills/`。官方：[MCP 配置](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)。
+Open the workspace and follow trust and tool-approval prompts, then verify all three servers. The source includes the project-level `.github/skills/flight-compare/` directory, which Copilot versions with Skills support can discover. Older versions can have the agent read the core skill directly. When installed as a plugin, the client reads the root `skills/` according to the plugin specification. Official documentation: [MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
 
-## DSH／DS Bot
+## DSH and DS Bot
 
-选择 **`adapters/dsh/`**，不要把仓库根目录作为 DSH 插件安装。该目录拥有自己的 `package.json`、注册代码、MCP patch 和完整技能。
+Select **`adapters/dsh/`**. Do not install the repository root as a DSH plugin. The adapter has its own `package.json`, registration code, MCP patch and complete skill resources.
 
-在 **Plugins → Add plugin** 选择适配器目录。更新后 DS Bot 可能要求在 **Settings → Plugins** 重新批准当前内容；普通 DSH 安装成功不等于已完成 DS Bot 的内容授权。尊重 `consent-required`、`restart-required` 和服务器错误，不改 profile 或内部状态文件，不绕过许可。具体见[适配器说明](../adapters/dsh/README.md)。
+Choose the adapter directory in **Plugins → Add plugin**. After an update, DS Bot may require fresh approval of the current content in **Settings → Plugins**. Successful ordinary DSH installation does not prove that DS Bot content authorization is complete. Respect `consent-required`, `restart-required` and server errors. Do not edit profile or internal state files or bypass permissions. See the [adapter documentation](../adapters/dsh/README.md).
 
-## ChatGPT 和其他远程 MCP 客户端
+## ChatGPT and other remote MCP clients
 
-仅当账户提供自定义远程 MCP／应用入口时，按其官方说明逐项添加三家 URL，或合并 `config/generic.mcp.json` 的服务器节点。ChatGPT 不会因你上传 GitHub 源码就自动消费本仓库的 Claude／Agent Plugins manifest 或标准技能目录；若没有可用自定义工具入口，单独提示词不能代替 MCP。
+Only use this flow when the account provides a custom remote MCP or app entry point. Follow the platform's official instructions to add the three URLs individually, or merge the server entries from `config/generic.mcp.json`. Uploading GitHub source does not make ChatGPT automatically consume this repository's Claude or Agent Plugins manifests or standard skill directory. Without a custom tool entry point, a prompt cannot replace MCP.
 
-本项目没有实测 ChatGPT 的不同套餐及管理员策略，不保证其一键安装。官方：[自定义 MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。其他客户端也可能使用 `servers`、`transport`、`httpUrl` 或 UI 表单，必须按其当前官方格式适配。
+The different ChatGPT plans and administrator policies have not been tested, and one-step installation is not guaranteed. Official documentation: [custom MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). Other clients may use `servers`, `transport`, `httpUrl` or UI forms; adapt to their current official format.
 
-## 所有平台的验收
+## Acceptance checks for every platform
 
-1. Skill 可被发现或读取，参考文件路径正确。
-2. 实际工具发现包括三家的机票搜索，而不只是配置文件存在。
-3. 只做一次必要的真实搜索，确认币种、人数、往返和起降时刻；不运行购物车或付款工具。
-4. 权限拒绝、限流、认证、空白网页和工具错误均明确报告。
-5. 只把符合原条件且口径可比的结果纳入排名；缺时区不能宣称精确停留小时数。
+1. The skill can be discovered or read, and its reference paths resolve.
+2. Actual tool discovery includes all three flight-search tools; a configuration file alone is not enough.
+3. Perform only one necessary real search to verify currency, passenger count, round trip and local times. Do not invoke cart or payment tools.
+4. Report permission denials, rate limits, authentication failures, blank pages and tool errors explicitly.
+5. Rank only results that meet the original conditions and use comparable totals. Without time zones, do not claim an exact destination stay duration.

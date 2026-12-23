@@ -134,11 +134,18 @@ test('DSH is an optional adapter with its own MIT license and complete skill res
 
 test('documentation states client, permission, Google, and verification limits', () => {
   const guide = text('README.md') + text('docs/installation.md') + text('docs/compatibility.md')
-  for (const term of ['aggregator server', '端到端', 'legacy', 'Google Flights', 'untrusted', '不保证', 'nicolezy723-d', 'consent-required', 'Free']) assert.ok(guide.includes(term), term)
+  for (const term of ['aggregator server', 'End-to-end', 'legacy', 'Google Flights', 'untrusted', 'guarantee', 'nicolezy723-d', 'consent-required', 'Free']) assert.ok(guide.includes(term), term)
   assert.ok(text('docs/github.md').includes('private'))
   assert.ok(text('docs/github.md').includes('dotfiles'))
   assert.ok(text('README.md').includes('Repository and access'))
   assert.ok(text('README.md').startsWith('# Flight compare kit\n'))
+})
+
+test('the four translated project documents contain English text only', () => {
+  for (const file of ['docs/VALIDATION.md', 'docs/compatibility.md', 'docs/installation.md', 'docs/security.md']) {
+    assert.doesNotMatch(text(file), /\p{Script=Han}/u, `${file} still contains Chinese text`)
+    assert.ok(text(file).length > 500, `${file} appears incomplete`)
+  }
 })
 
 test('relative Markdown links resolve within the publication tree', () => {

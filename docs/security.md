@@ -1,34 +1,34 @@
-# 安全边界
+# Security boundaries
 
-## 默认仅搜索，不等于技术隔离
+## Search-only defaults are not technical isolation
 
-Skill 禁止购物车、订座、出票、checkout、付款、反馈提交、日历修改和监控。三家服务器的 MCP 工具集合可能变化或包含写工具。配置文件只定义连接，不提供统一的服务器端 allowlist。使用支持逐工具权限的客户端，显式限制为机票搜索和报价读取；不要因为名字叫“比价”就授予所有工具。
+The skill prohibits carts, reservations, ticketing, checkout, payments, feedback submission, calendar changes and monitoring. The MCP tool sets exposed by the three providers may change or include write tools. Configuration files define connections; they do not provide a shared server-side allowlist. Use a client with per-tool permissions and explicitly restrict access to flight search and quote reading. Do not grant every tool simply because the package is called a comparison kit.
 
-Hermes 的 `untrusted` 扩展请求仅对支持该扩展的客户端有意义，不能代替全平台权限控制。OpenClaw 的能力批准、Claude Connectors、DS Bot 内容重新授权等都要遵从实际客户端提示，不绕过保护。
+The Hermes `untrusted` extension request matters only in clients that support it and cannot replace permission controls across platforms. Follow the actual consent flows for OpenClaw capability approval, Claude Connectors, DS Bot content reauthorization and other clients. Do not bypass these protections.
 
-## 发给服务的数据
+## Data sent to services
 
-只传必要路线、当地日期／时间、旅客数量、舱位、币种和筛选条件。不要传姓名、证件、电话、邮件、支付资料、日历、短信或完整聊天记录，不复用其他服务密钥。结果链接可能带服务提供方的归因参数，最终预订在提供方网站进行。
+Send only necessary routes, local dates and times, passenger counts, cabin class, currency and filters. Do not send names, identity documents, phone numbers, email addresses, payment details, calendars, messages or complete chat records. Do not reuse credentials from other services. Result links may contain provider attribution parameters; final bookings take place on the provider's website.
 
-仓库的配置没有 credential、HTTP authorization header、token、跟踪 query 或本机路径。第三方当前认证要求可能变化；请求认证失败时停止，按平台安全入口授权，不能提取或猜测隐藏凭证。
+Repository configuration contains no credentials, HTTP authorization headers, tokens, tracking queries or local machine paths. Third-party authentication requirements may change. If authentication fails, stop and use the platform's secure authorization flow. Do not extract or guess hidden credentials.
 
-## 价格与行程风险
+## Fare and itinerary risks
 
-缓存／参考价和实时库存不同；税费、手续费、行李件数／重量和退改可能未知。不同币种若无可引用汇率和时间不得跨币种排名，换算只作估计。同行段同航空公司不能证明同票联程、行李直挂或误机保护。过境／入境条件需根据旅客真实证件核验，不能默认具备。
+Cached or reference prices differ from live inventory. Taxes, fees, luggage counts and weights, and refund rules may be unknown. Do not rank fares across currencies without a citable exchange rate and timestamp; conversions are estimates only. The same airline on consecutive segments does not prove a single protected ticket, through-checked luggage or missed-connection protection. Transit and entry requirements must be checked against the traveler's actual documents and cannot be assumed.
 
-七天必须按有时区的目的地抵达与离开时刻计算至少 168 小时，不只比较当地日期。起降延误可能压缩计划停留，临界方案应提示缓冲不足。
+Seven full days require at least **168 hours** between destination arrival and departure, calculated with time zones; comparing local dates alone is insufficient. Delays can reduce the planned stay, so borderline itineraries need an explicit warning about limited buffer.
 
-Google Flights 只有指定日期页面可读且金额／条件可核验时才可补充；登录、验证码、风控、空白和截断内容不能绕过。路线页泛化起价不是用户行程报价。
+Google Flights may supplement results only when the specific-date page is readable and its amounts and conditions can be verified. Do not bypass login, verification, anti-fraud controls, blank pages or truncated content. A generic starting price on a route page is not a quote for the user's itinerary.
 
-## 安装与开发
+## Installation and development
 
-- 根插件和扩展是声明式配置；没有 npm 安装钩子、本地旅行命令或新聚合服务。
-- 只加载你审查过的 tag／SHA，检查仓库更新后的权限变化。
-- `configs:write` 只写维护者仓库的固定模板，不查找用户 HOME 或修改用户应用配置；安装时应合并而非覆盖。
-- 可选协议检查只 initialize／initialized／tools-list／close，不发送搜索条件，也不调用任何业务工具。它增量读取 JSON／SSE，收到匹配响应后取消流，并在读取中限制大小；所有请求拒绝重定向，避免把会话头发往其他地址。它不应在 CI 中自动运行。
-- DSH 适配器仅用内置 Node 文件读取固定包内 Skill，其生命周期由 DSH 技能服务管理；需要 DSH 才加载，不属于其他平台运行依赖。
-- 提交前执行离线安全扫描及测试。不要把旅客数据、令牌或完整服务响应加入 issue、fixture、截图和公共 CI 日志。
+- Root plugins and extensions are declarative configuration. There are no npm installation hooks, local travel commands or new aggregation service.
+- Load only tags or commits you have reviewed, and recheck permissions after repository updates.
+- `configs:write` updates only fixed templates in the maintainer's repository. It does not search the user's HOME or modify application configuration. Merge configuration during installation rather than overwriting it.
+- The optional protocol checker performs only initialize, initialized, tools/list and close operations. It sends no search criteria and invokes no business tools. It reads JSON/SSE incrementally, cancels the stream after a matching response and enforces a size limit while reading. All requests reject redirects to avoid sending session headers to another address. It must not run automatically in CI.
+- The DSH adapter uses only Node built-ins to read the fixed packaged skill. Its lifecycle is managed by the DSH skill service. It loads only where DSH is available and is not a runtime dependency for other platforms.
+- Run offline safety scans and tests before submitting changes. Do not add traveler data, tokens or complete service responses to issues, fixtures, screenshots or public CI logs.
 
-## 版权与服务归属
+## Copyright and service ownership
 
-本项目原创代码和文档按 MIT 发布。三家公司的名称、商标、官方服务器和其条款仍归各权利人；本项目不代表它们，不捆绑其实现或标志。服务访问许可不由本项目 MIT 授予。
+Original project code and documentation are published under MIT. The providers' names, trademarks, official servers and terms remain with their respective owners. This project does not represent them and does not bundle their implementations or logos. The MIT license does not grant permission to access the hosted services.
